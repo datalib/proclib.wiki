@@ -16,8 +16,8 @@ the ease of extensibility. The design goals behind Proclib:
 
 ### ``proclib.api``
 
-This is a trick taken from [https://github.com/brandon-rhodes/python-skyfield](Skyfield)
-and [https://www.youtube.com/watch?v=FVEEndIwOSA](Brandon's talk)
+This is a trick taken from [Skyfield](https://github.com/brandon-rhodes/python-skyfield)
+and [Brandon's talk](https://www.youtube.com/watch?v=FVEEndIwOSA)
 about API design and the decisions behind the Skyfield library.
 The idea is that there should be an explicit module that exports
 the public, easy to use user-facing API and being explicit, users

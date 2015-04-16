@@ -32,7 +32,7 @@ y
 ```
 
 With long running processes you often need to pass huge files of data
-(preferrably not `XML`!) in. To do that you simply need to pass a
+(preferrably not _XML_!) in. To do that you simply need to pass a
 file object (a 'real' one, not StringIO or BytesIO, unfortunately)
 to the ``fileobj`` parameter. For example:
 

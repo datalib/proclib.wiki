@@ -7,9 +7,9 @@ splitting of commands using ``shlex.split``. Mandatory code example:
 ```python
 >>> from proclib.api import spawn
 >>> r = spawn(['cat'], data='stdin\n')
->>> r.stdout
+>>> r.out
 'stdin\n'
->>> r.returncode
+>>> r.status_code
 0
 ```
 
@@ -17,13 +17,14 @@ splitting of commands using ``shlex.split``. Mandatory code example:
 ## Streaming
 
 "But it reads the entire stdout!", you say. For long running, expensive
-processes it is recommended that you use the streaming variant. The
-streaming processes allow you to read from ``stdout`` and ``stderr``
-asynchronously (the command runs in a `sub` process). For example:
+processes it is recommended that you stream them- streaming processes
+allow you to read from ``stdout`` and ``stderr`` asynchronously
+(the process need not exit and can run while you consume the output).
+For example:
 
 ```python
->>> from proclib.api import stream
->>> with stream(['yes', 'head -n 2']) as r:
+>>> from contextlib import closing
+>>> with closing(spawn(['yes', 'head -n 2'])) as r:
 ...     for item in r.stdout:
 ...         print(item)
 ...
@@ -34,15 +35,17 @@ y
 With long running processes you often need to pass huge files of data
 (preferrably not _XML_!) in. To do that you simply need to pass a
 file object (a 'real' one, not StringIO or BytesIO, unfortunately)
-to the ``fileobj`` parameter. For example:
+to the ``data`` parameter. For example:
 
 ```python
->>> stream(['head -n 20', 'tail -n 4'], fileobj=open('README.rst'))
+>>> spawn(['head -n 20', 'tail -n 4'], data=open('README.rst'))
 <Response [tail]>
 ```
 
-The second one would hopefully cater more to users with heavier
+The streaming feature will hopefully cater more to users with heavier
 workloads than normal. With the streaming feature, Proclib allows
 you to use a sane language to glue together components of your
 system to create a data processing pipeline that is written in
-a variety of languages.
+a variety of languages. Also note that proclib is streaming by
+default- so the things that look "non streaming" are usually
+conveniences added for common usage patterns.

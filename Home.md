@@ -34,8 +34,9 @@ y
 
 With long running processes you often need to pass huge files of data
 (preferrably not _XML_!) in. To do that you simply need to pass a
-file object (a 'real' one, not StringIO or BytesIO, unfortunately)
-to the ``data`` parameter. For example:
+file object to the ``data`` parameter. Or you can also pass in any
+iterable that yields data that can be written, e.g. generator
+functions, lists, ``StringIO`` objects, etc.
 
 ```python
 >>> spawn(['head -n 20', 'tail -n 4'], data=open('README.rst'))
